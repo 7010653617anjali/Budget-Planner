@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Budget Planner</title>
+
+    <style>
+
+/* GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f4f9;
+    color: #333;
+}
+
+/* HEADER */
+
+header {
+    background: #243b55;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+/* CONTAINER */
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+/* CARD */
+
+.card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+h2 {
+    color: #243b55;
+    margin-bottom: 20px;
+}
+
+/* INPUT */
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #5367df;
+}
+
+/* BUTTON */
+
+button {
+    background: #5367df;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    margin: 8px 5px 8px 0;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #3448bd;
+}
+
+/* SUMMARY */
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.box {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.box h3 {
+    color: #555;
+    font-size: 15px;
+}
+
+.box p {
+    color: #5367df;
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+/* ENVELOPE */
+
+.envelope {
+    background: #f8f9fc;
+    padding: 20px;
+    margin-top: 15px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+}
+
+.envelope h3 {
+    color: #243b55;
+    margin-bottom: 12px;
+}
+
+.envelope p {
+    margin: 10px 0;
+    font-size: 14px;
+}
+
+/* PROGRESS BAR */
+
+.progress {
+    width: 100%;
+    height: 12px;
+    background: #ddd;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 12px 0;
+}
+
+.progress-bar {
+    height: 100%;
+    border-radius: 20px;
+}
+
+.green {
+    background: #22a06b;
+}
+
+.yellow {
+    background: #e4a323;
+}
+
+.red {
+    background: #e05252;
+}
+
+/* HISTORY */
+
+#history {
+    padding: 15px;
+    line-height: 2;
+}
+
+/* RESPONSIVE */
+
+@media screen and (max-width: 768px) {
+
+    .container {
+        width: 95%;
+    }
+
+    .summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+}
+
+@media screen and (max-width: 450px) {
+
+    .summary {
+        grid-template-columns: 1fr;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>My Budget Planner</h1>
+    <p>Plan Your Money Smartly</p>
+</header>
+
+<div class="container">
+
+    <!-- MONTHLY BUDGET -->
+
+    <section class="card">
+
+        <h2>Monthly Budget Setup</h2>
+
+        <label>Monthly Income (₹)</label>
+
+        <input type="number"
+        id="income"
+        placeholder="Enter your income">
+
+        <label>Savings Target (%)</label>
+
+        <input type="number"
+        id="savings"
+        value="20">
+
+        <button onclick="createBudget()">
+            Create Budget
+        </button>
+
+        <button onclick="autoSplit()">
+            Apply 50/30/20 Split
+        </button>
+
+    </section>
+
+
+    <!-- SUMMARY -->
+
+    <section class="summary">
+
+        <div class="box">
+            <h3>Total Planned</h3>
+            <p id="planned">₹0</p>
+        </div>
+
+        <div class="box">
+            <h3>Total Spent</h3>
+            <p id="spent">₹0</p>
+        </div>
+
+        <div class="box">
+            <h3>Remaining</h3>
+            <p id="remaining">₹0</p>
+        </div>
+
+        <div class="box">
+            <h3>Safe Daily Spend</h3>
+            <p id="daily">₹0</p>
+        </div>
+
+    </section>
+
+
+    <!-- ADD CATEGORY -->
+
+    <section class="card">
+
+        <h2>Add Budget Envelope</h2>
+
+        <input type="text"
+        id="category"
+        placeholder="Category Name">
+
+        <input type="number"
+        id="amount"
+        placeholder="Planned Amount">
+
+        <button onclick="addEnvelope()">
+            Add Category
+        </button>
+
+        <div id="envelopes"></div>
+
+    </section>
+
+
+    <!-- MONTHLY HISTORY -->
+
+    <section class="card">
+
+        <h2>Monthly History</h2>
+
+        <div id="history"></div>
+
+    </section>
+
+</div>
+
+
+<script>
+
+// BUDGET PLANNER PROJECT
+
+let envelopes = [];
+let income = 0;
+
+
+// SAVE DATA
+
+function saveData() {
+
+    localStorage.setItem(
+        "budget:months",
+        JSON.stringify(envelopes)
+    );
+
+    localStorage.setItem(
+        "budget:income",
+        income
+    );
+
+}
+
+
+// LOAD DATA
+
+function loadData() {
+
+    try {
+
+        envelopes = JSON.parse(
+            localStorage.getItem("budget:months") || "[]"
+        );
+
+        income = Number(
+            localStorage.getItem("budget:income") || 0
+        );
+
+        if (!Array.isArray(envelopes)) {
+            envelopes = [];
+        }
+
+        envelopes = envelopes.map(function(item) {
+
+            return {
+
+                id: item.id || Date.now().toString(),
+
+                name: item.name || "Category",
+
+                planned: Number(item.planned) || 0,
+
+                spent: Number(item.spent) || 0,
+
+                carryOver: Boolean(item.carryOver),
+
+                spends: Array.isArray(item.spends)
+                    ? item.spends : []
+
+            };
+
+        });
+
+    } catch (error) {
+
+        envelopes = [];
+        income = 0;
+
+    }
+
+    document.getElementById("income").value = income;
+
+    displayEnvelopes();
+
+    updateSummary();
+
+}
+
+
+// CREATE MONTHLY BUDGET
+
+function createBudget() {
+
+    income = Number(
+        document.getElementById("income").value
+    );
+
+    if (!Number.isFinite(income) || income <= 0) {
+
+        alert("Please enter a valid monthly income!");
+
+        return;
+
+    }
+
+    saveData();
+
+    updateSummary();
+
+    alert("Budget Created Successfully!");
+
+}
+
+
+// AUTOMATIC 50/30/20 SPLIT
+
+function autoSplit() {
+
+    income = Number(
+        document.getElementById("income").value
+    );
+
+    if (!Number.isFinite(income) || income <= 0) {
+
+        alert("Enter your income first!");
+
+        return;
+
+    }
+
+    let needs = Math.round(income * 50 / 100);
+
+    let wants = Math.round(income * 30 / 100);
+
+    let savings = income - needs - wants;
+
+    envelopes = [
+
+        {
+            id: "needs",
+            name: "Needs",
+            planned: needs,
+            spent: 0,
+            carryOver: false,
+            spends: []
+        },
+
+        {
+            id: "wants",
+            name: "Wants",
+            planned: wants,
+            spent: 0,
+            carryOver: false,
+            spends: []
+        },
+
+        {
+            id: "savings",
+            name: "Savings",
+            planned: savings,
+            spent: 0,
+            carryOver: false,
+            spends: []
+        }
+
+    ];
+
+    saveData();
+
+    displayEnvelopes();
+
+    updateSummary();
+
+    alert("50/30/20 Budget Split Created!");
+
+}
+
+
+// ADD NEW ENVELOPE
+
+function addEnvelope() {
+
+    let name = document.getElementById("category")
+        .value.trim();
+
+    let amount = Number(
+        document.getElementById("amount").value
+    );
+
+    if (
+        name === "" ||
+        !Number.isFinite(amount) ||
+        amount <= 0
+    ) {
+
+        alert("Please enter category name and valid amount!");
+
+        return;
+
+    }
+
+    envelopes.push({
+
+        id: Date.now().toString(),
+
+        name: name,
+
+        planned: amount,
+
+        spent: 0,
+
+        carryOver: false,
+
+        spends: []
+
+    });
+
+    document.getElementById("category").value = "";
+
+    document.getElementById("amount").value = "";
+
+    saveData();
+
+    displayEnvelopes();
+
+    updateSummary();
+
+}
+
+
+// ADD EXPENSE
+
+function addExpense(index) {
+
+    if (!envelopes[index]) {
+
+        alert("Envelope not found!");
+
+        return;
+
+    }
+
+    let expense = Number(
+        prompt("Enter expense amount:")
+    );
+
+    if (!Number.isFinite(expense) || expense <= 0) {
+
+        alert("Enter a valid expense amount!");
+
+        return;
+
+    }
+
+    envelopes[index].spent += expense;
+
+    envelopes[index].spends.push({
+
+        amount: expense,
+
+        date: new Date().toISOString().slice(0, 10),
+
+        note: "Expense"
+
+    });
+
+    saveData();
+
+    displayEnvelopes();
+
+    updateSummary();
+
+}
+
+
+// DISPLAY ENVELOPES
+
+function displayEnvelopes() {
+
+    let output = "";
+
+    envelopes.forEach(function(item, index) {
+
+        let percentage = item.planned > 0
+
+            ? Math.round(
+                (item.spent / item.planned) * 100
+            )
+
+            : 0;
+
+        let status = "green";
+
+        let message = "Safe";
+
+        if (percentage > 100) {
+
+            status = "red";
+
+            message = "Exceeded Budget";
+
+        }
+
+        else if (percentage >= 80) {
+
+            status = "yellow";
+
+            message = "Close to Limit";
+
+        }
+
+        let width = Math.min(100, percentage);
+
+        let remaining = item.planned - item.spent;
+
+        output += `
+
+            <div class="envelope">
+
+                <h3>${escapeHTML(item.name)}</h3>
+
+                <p>
+                    Planned Amount:
+                    ₹${item.planned.toFixed(2)}
+                </p>
+
+                <p>
+                    Spent Amount:
+                    ₹${item.spent.toFixed(2)}
+                </p>
+
+                <p>
+                    Remaining Amount:
+                    ₹${remaining.toFixed(2)}
+                </p>
+
+                <div class="progress">
+
+                    <div class="progress-bar ${status}"
+                    style="width:${width}%">
+                    </div>
+
+                </div>
+
+                <p>
+                    ${message} - ${percentage}%
+                </p>
+
+                <button onclick="addExpense(${index})">
+                    Add Expense
+                </button>
+
+                <button onclick="editEnvelope(${index})">
+                    Edit
+                </button>
+
+                <button onclick="deleteEnvelope(${index})">
+                    Delete
+                </button>
+
+            </div>
+
+        `;
+
+    });
+
+    document.getElementById("envelopes").innerHTML =
+
+        output || "<p>No envelopes added yet.</p>";
+
+}
+
+
+// EDIT ENVELOPE
+
+function editEnvelope(index) {
+
+    if (!envelopes[index]) {
+
+        return;
+
+    }
+
+    let newName = prompt(
+        "Enter new category name:",
+        envelopes[index].name
+    );
+
+    if (newName === null || newName.trim() === "") {
+
+        return;
+
+    }
+
+    let newAmount = Number(prompt(
+        "Enter new planned amount:",
+        envelopes[index].planned
+    ));
+
+    if (!Number.isFinite(newAmount) || newAmount <= 0) {
+
+        alert("Enter a valid amount!");
+
+        return;
+
+    }
+
+    envelopes[index].name = newName.trim();
+
+    envelopes[index].planned = newAmount;
+
+    saveData();
+
+    displayEnvelopes();
+
+    updateSummary();
+
+}
+
+
+// DELETE ENVELOPE
+
+function deleteEnvelope(index) {
+
+    if (!envelopes[index]) {
+
+        return;
+
+    }
+
+    let confirmDelete = confirm(
+        "Are you sure you want to delete this envelope?"
+    );
+
+    if (confirmDelete) {
+
+        envelopes.splice(index, 1);
+
+        saveData();
+
+        displayEnvelopes();
+
+        updateSummary();
+
+    }
+
+}
+
+
+// UPDATE SUMMARY
+
+function updateSummary() {
+
+    let totalPlanned = 0;
+
+    let totalSpent = 0;
+
+    envelopes.forEach(function(item) {
+
+        totalPlanned += Number(item.planned) || 0;
+
+        totalSpent += Number(item.spent) || 0;
+
+    });
+
+    let remaining = income - totalSpent;
+
+    let days = new Date(
+
+        new Date().getFullYear(),
+
+        new Date().getMonth() + 1,
+
+        0
+
+    ).getDate();
+
+    let today = new Date().getDate();
+
+    let daysLeft = days - today + 1;
+
+    let dailySpend = remaining > 0 && daysLeft > 0
+
+        ? remaining / daysLeft
+
+        : 0;
+
+    document.getElementById("planned").innerText =
+
+        "₹" + totalPlanned.toFixed(2);
+
+    document.getElementById("spent").innerText =
+
+        "₹" + totalSpent.toFixed(2);
+
+    document.getElementById("remaining").innerText =
+
+        "₹" + remaining.toFixed(2);
+
+    document.getElementById("daily").innerText =
+
+        "₹" + dailySpend.toFixed(2);
+
+    document.getElementById("history").innerHTML = `
+
+        <p>Total Planned: ₹${totalPlanned.toFixed(2)}</p>
+
+        <p>Total Spent: ₹${totalSpent.toFixed(2)}</p>
+
+        <p>Total Remaining: ₹${remaining.toFixed(2)}</p>
+
+        <p>Days Left: ${daysLeft}</p>
+
+    `;
+
+}
+
+
+// PREVENT HTML INJECTION
+
+function escapeHTML(text) {
+
+    return String(text).replace(/[&<>"']/g, function(char) {
+
+        const entities = {
+
+            "&": "&amp;",
+
+            "<": "&lt;",
+
+            ">": "&gt;",
+
+            '"': "&quot;",
+
+            "'": "&#39;"
+
+        };
+
+        return entities[char];
+
+    });
+
+}
+
+
+// LOAD WHEN PAGE OPENS
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        loadData();
+
+    }
+);
+
+</script>
+
+</body>
+</html>

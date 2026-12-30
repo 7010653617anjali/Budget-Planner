@@ -1,0 +1,204 @@
+css
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f4f9;
+    color: #333;
+}
+
+/* Header */
+
+header {
+    background: #243b55;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 15px;
+}
+
+/* Main Container */
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+/* Card Design */
+
+.card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+h2 {
+    color: #243b55;
+    margin-bottom: 20px;
+}
+
+/* Input Fields */
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #5367df;
+}
+
+/* Buttons */
+
+button {
+    background: #5367df;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    margin: 8px 5px 8px 0;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #3448bd;
+}
+
+/* Summary Section */
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.box {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.box h3 {
+    color: #555;
+    font-size: 15px;
+}
+
+.box p {
+    color: #5367df;
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+/* Envelope Section */
+
+.envelope {
+    background: #f8f9fc;
+    padding: 20px;
+    margin-top: 15px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+}
+
+.envelope h3 {
+    color: #243b55;
+    margin-bottom: 12px;
+}
+
+.envelope p {
+    margin: 10px 0;
+    font-size: 14px;
+}
+
+/* Progress Bar */
+
+.progress {
+    width: 100%;
+    height: 12px;
+    background: #ddd;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 12px 0;
+}
+
+.progress-bar {
+    height: 100%;
+    border-radius: 20px;
+}
+
+.green {
+    background: #22a06b;
+}
+
+.yellow {
+    background: #e4a323;
+}
+
+.red {
+    background: #e05252;
+}
+
+/* History */
+
+#history {
+    padding: 15px;
+    line-height: 2;
+}
+
+/* Responsive Design */
+
+@media screen and (max-width: 768px) {
+
+    .container {
+        width: 95%;
+    }
+
+    .summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+}
+
+@media screen and (max-width: 450px) {
+
+    .summary {
+        grid-template-columns: 1fr;
+    }
+
+    button {
+        width: 100%;
+    }
+
+}
